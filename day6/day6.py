@@ -22,7 +22,7 @@ class Node:
     def __repr__(self):
         return f"{self.number}"
 
-with open("test5x5.txt", "r") as f:
+with open("input.txt", "r") as f:
     content = f.read()
 
 # the input is goofy...
@@ -107,13 +107,21 @@ test5 = np.rot90(df, k=3)
 test6 = np.rot90(np.flip(df, axis=0), k=1)
 test7 = np.rot90(np.flip(df, axis=0), k=3)
 
-print(test0)
-print(test1)
-print(test2)
-print(test3)
-print(test4)
-print(test5)
-print(test6)
-print(test7)
+grids = [ test0, test1, test2, test3, test4, test5, test6, test7 ]
 
+for grid in grids:
+    for i in range(len(grid)):
+        for j in range(len(grid)):
+            if grid[i][j].number == '1':
+                offsetx = i - 47
+                offsety = j - 30
+                try:
+                    if grid[29 + offsetx][59 + offsety].number == '2':
+                        if grid[56 + offsetx][35 + offsety].number == '3':
+                            for ni in range(len(grid)):
+                                for nj in range(len(grid)):
+                                    if grid[ni][nj].number == '2026':
+                                        print(ni - offsetx, nj - offsety)
+                except IndexError:
+                    pass
 
